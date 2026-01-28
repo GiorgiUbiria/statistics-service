@@ -1,0 +1,37 @@
+{
+    "statistics_and_trends": {
+        "total_revenue": "סך הכל הכנסות",
+        "total_orders": "סך הכל הזמנות",
+        "average_order_amount": "סכום הזמנה ממוצע",
+        "average_orders_per_day": "ממוצע הזמנות ליום"
+    },
+    "reports": {
+        "total_amount": "סכום כולל",
+        "number_of_transactions": "מספר עסקאות",
+        "average_amount_per_transaction": "סכום ממוצע לעסקה",
+        "total_number_of_orders": "סה״כ מספר הזמנות",
+        "total_amount_of_orders": "סה״כ סכום הזמנות",
+        "average_amount_per_order": "ממוצע סכום להזמנה",
+        "total_paid": "סה״כ שולם",
+        "total_not_paid": "סה״כ לא שולם"
+    },
+    "order_sources": {
+        "website": "אתר אינטרנט",
+        "mobile": "אפליקציה סלולרית",
+        "pos": "קופה (POS)",
+        "digital_menu": "תפריט דיגיטלי",
+        "mishloha": "משלוחה",
+        "wolt": "Wolt"
+    },
+    "payment_types": {
+        "cash": "מזומן",
+        "credit": "כרטיס אשראי",
+        "mishloha": "משלוחה",
+        "wolt": "Wolt"
+    },
+    "order_types": {
+        "table": "הזמנות לשולחן",
+        "pickup": "איסוף עצמי",
+        "delivery": "משלוח"
+    }
+}

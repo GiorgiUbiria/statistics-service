@@ -1,0 +1,5 @@
+model bringit_payment_method {
+  payment_id      Int     @id @default(autoincrement())
+  payment_name    String? @db.VarChar(64)
+  payment_name_he String  @db.VarChar(20)
+}

@@ -1,0 +1,37 @@
+{
+    "statistics_and_trends": {
+        "total_revenue": "Total Revenue",
+        "total_orders": "Total Orders",
+        "average_order_amount": "Average Order Amount",
+        "average_orders_per_day": "Average Orders Per Day"
+    },
+    "reports": {
+        "total_amount": "Total Amount",
+        "number_of_transactions": "Number of Transactions",
+        "average_amount_per_transaction": "Average Amount Per Transaction",
+        "total_number_of_orders": "Total Number of Orders",
+        "total_amount_of_orders": "Total Amount of Orders",
+        "average_amount_per_order": "Average Amount Per Order",
+        "total_paid": "Total Paid",
+        "total_not_paid": "Total Not Paid"
+    },
+    "order_sources": {
+        "website": "Website",
+        "mobile": "Mobile apps",
+        "pos": "POS",
+        "digital_menu": "Digital menu",
+        "mishloha": "Mishloha",
+        "wolt": "Wolt"
+    },
+    "payment_types": {
+        "cash": "Cash",
+        "credit": "Credit",
+        "mishloha": "Mishloha",
+        "wolt": "Wolt"
+    },
+    "order_types": {
+        "table": "Table orders",
+        "pickup": "Pickup orders",
+        "delivery": "Delivery orders"
+    }
+}

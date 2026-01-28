@@ -1,0 +1,40 @@
+model bringit_compensation_details {
+  detail_id              Int      @id @default(autoincrement())
+  detail_compensation_id Int
+  detail_order_id        Int
+  detail_date            DateTime @default(now()) @db.Timestamp(0)
+  detail_phone           String   @db.VarChar(255)
+}
+
+model bringit_compensations {
+  compensation_id            Int       @id @default(autoincrement())
+  compensation_client_id     Int       @default(0)
+  compensation_order_id      Int       @default(0)
+  compensation_business_id   Int
+  compensation_product_id    String    @db.VarChar(150)
+  compensation_inventory_id  String    @db.VarChar(150)
+  compensation_title         String?   @db.VarChar(100)
+  compensation_code          String    @db.VarChar(6)
+  compensation_reason        String    @db.VarChar(255)
+  compensation_type          Int       @default(1)
+  compensation_expire_date   DateTime? @db.Timestamp(0)
+  compensation_add_date      DateTime  @default(now()) @db.Timestamp(0)
+  compensation_is_infinite   Boolean   @default(false)
+  compensation_status        Boolean   @default(true)
+  compensation_is_auto       Boolean?  @default(false)
+  compensation_max_stars     Int?
+  compensation_is_deleted    Boolean?  @default(false)
+  compensation_text_template String?   @db.Text
+  compensation_is_unlimited  Int?      @db.TinyInt
+  compensation_count_of_uses Int?
+  compensation_count_of_sent Int?
+}
+
+model bringit_used_free_gifts {
+  id          Int     @id @default(autoincrement())
+  order_id    Int
+  phone       String  @db.VarChar(100)
+  business_id Int
+  deleted     Boolean @default(false)
+  code        String  @db.VarChar(10)
+}

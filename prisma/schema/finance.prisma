@@ -1,0 +1,50 @@
+model bringit_business_billing {
+  billing_id                    Int      @id @default(autoincrement())
+  billing_business_id           Int
+  billing_month                 DateTime @db.Date
+  billing_cash_count            Int      @default(0)
+  billing_cash_earnings         Float    @default(0.0000) @db.Float
+  billing_cash_fee              Float    @default(0.1000) @db.Float
+  billing_credit_count          Int      @default(0)
+  billing_credit_earnings       Float    @default(0.0000) @db.Float
+  billing_credit_fee            Float    @default(0.1000) @db.Float
+  billing_subscription_fee      Float    @default(0.0000) @db.Float
+  billing_advertisement_sms     Int      @default(0)
+  billing_advertisement_sms_fee Float    @default(0.1000) @db.Float
+  billing_regular_sms           Int      @default(0)
+  billing_regular_sms_fee       Float    @default(0.1000) @db.Float
+  billing_cashbox_systems       Float    @default(0.0000) @db.Float
+}
+
+model bringit_finance_sessions {
+  finance_id  Int       @id @default(autoincrement())
+  business_id Int
+  opened_by   String    @db.VarChar(50)
+  opened_at   DateTime  @db.DateTime(0)
+  closed_at   DateTime? @db.DateTime(0)
+  closed_by   String?   @db.VarChar(50)
+}
+
+model bringit_finance_transactions {
+  transaction_id     Int                                         @id @default(autoincrement())
+  finance_session_id Int?
+  payment_id         Int?
+  type               bringit_finance_transactions_type
+  payment_method     bringit_finance_transactions_payment_method @default(dbgenerated("(cash)"))
+  category           Int                                         @db.SmallInt
+  amount             Float                                       @db.Float
+  created_at         DateTime                                    @db.DateTime(0)
+}
+
+enum bringit_finance_transactions_payment_method {
+  cash
+  visa
+  mishloha_credit @map("mishloha-credit")
+  mishloha_online @map("mishloha-online")
+  wolt_online     @map("wolt-online")
+}
+
+enum bringit_finance_transactions_type {
+  in
+  out
+}

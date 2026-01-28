@@ -1,0 +1,25 @@
+{
+    "HELLO": "שלום",
+    "PRODUCT": {
+        "NEW": "מוצר חדש: {name}"
+    },
+    "ENGLISH": "אנגלית",
+    "ARRAY": [
+        "אחת",
+        "שתיים",
+        "שלוש"
+    ],
+    "cat": "חתול",
+    "cat_name": "חתול: {name}",
+    "set-up-password": {
+        "heading": "שלום, {username}",
+        "title": "איפוס סיסמה",
+        "followLink": "אנא לחץ על הקישור כדי להגדיר סיסמה"
+    },
+    "day_interval": {
+        "one": "כל יום",
+        "other": "כל {count} ימים",
+        "zero": "לעולם לא"
+    },
+    "nested": "אנחנו הולכים לקניות: $t(test.day_interval, {{\"count\": {count} }})"
+}

@@ -1,0 +1,72 @@
+model bringit_business_product_types {
+  id              Int     @id @default(autoincrement())
+  business_id     Int
+  product_type_id Int
+  name            String  @db.Text
+  icon            String  @db.Text
+  deleted         Boolean @default(false)
+  description     String? @db.Text
+  picture         String? @db.VarChar(255)
+}
+
+model bringit_product_categories {
+  category_id                    Int      @id @default(autoincrement())
+  category_business_id           Int
+  category_product_id            Int
+  category_name                  String   @db.VarChar(100)
+  category_list_order            Int
+  category_products_limit        Int      @default(0)
+  category_products_fixed_price  Int      @default(0)
+  category_has_fixed_price       Boolean  @default(false)
+  category_fixed_price           Float    @default(0.00)
+  category_is_topping_divided    Boolean  @default(false)
+  category_is_mandatory          Boolean  @default(false)
+  category_is_multiple_selection Boolean  @default(false)
+  category_add_date              DateTime @default(now()) @db.Timestamp(0)
+}
+
+model bringit_products {
+  product_id                 Int      @id @default(autoincrement())
+  product_original_id        Int?
+  product_business_id        Int
+  product_type_id            Int
+  business_product_type_id   Int
+  product_deal_id            Int      @default(0)
+  product_deal_item_id       Int      @default(0)
+  product_name               String?  @db.VarChar(100)
+  product_description        String?  @db.VarChar(100)
+  product_delivery_price     Float    @default(0.00)
+  product_not_delivery_price Float    @default(0.00)
+  product_picture            String?  @db.Text
+  product_shape              String?  @db.VarChar(20)
+  product_in_inventory       Boolean  @default(true)
+  add_date                   DateTime @default(now()) @db.Timestamp(0)
+  product_status             Boolean  @default(true)
+  kitchen_id                 Int?     @default(0)
+}
+
+model bringit_products_in_categories {
+  product_id           Int     @id @default(autoincrement())
+  product_original_id  Int?
+  product_category_id  Int
+  product_name         String  @db.VarChar(100)
+  product_price        Float   @default(0.00)
+  product_picture      String? @db.Text
+  product_in_inventory Boolean @default(true)
+  product_status       Boolean @default(true)
+}
+
+model bringit_product_type {
+  type_id   Int      @id @default(autoincrement())
+  type_name String   @unique(map: "type_name") @db.VarChar(100)
+  add_date  DateTime @default(now()) @db.Timestamp(0)
+}
+
+model bringit_kitchen_type {
+  id              Int     @id @default(autoincrement())
+  business_id     Int
+  priority        Int
+  kitchen_name    String  @db.VarChar(100)
+  kitchen_type_id Int
+  deleted         Boolean @default(false)
+}

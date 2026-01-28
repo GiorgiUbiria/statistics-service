@@ -1,0 +1,127 @@
+model bringit_business {
+  business_id              Int      @id @default(autoincrement())
+  business_name_formal     String?  @db.VarChar(64)
+  business_name_commercial String?  @db.VarChar(64)
+  business_name_sms        String?  @db.VarChar(11)
+  business_folder          String   @db.VarChar(64)
+  business_email           String   @db.VarChar(99)
+  business_password        String   @db.VarChar(99)
+  business_url             String   @db.Text
+  business_android_app     String?  @db.Text
+  business_ios_app         String?  @db.Text
+  business_address         String?  @db.VarChar(128)
+  business_level           Int      @default(2)
+  business_pc              String?  @db.VarChar(64)
+  business_type_id         Int?
+  chain_id                 Int?
+  kosher_type_id           Int?
+  is_opened                Boolean  @default(true)
+  status                   Boolean  @default(true)
+  logo_url                 String   @db.Text
+  business_welcomeImg      String?  @db.VarChar(255)
+  business_register_date   DateTime @default(now()) @db.Timestamp(0)
+  business_last_login      DateTime @default(now()) @db.Timestamp(0)
+  business_general_vat     Float    @default(0.1700) @db.Float
+  business_accept_reguls   Boolean  @default(false)
+  business_country_id      Int      @default(1)
+  business_city            Int
+  invoice_username         String?  @db.VarChar(20)
+  invoice_password         String?  @db.VarChar(50)
+  theme                    String?  @db.Text
+  is_stage                 Boolean
+  parent_id                Int?
+}
+
+model bringit_business_settings {
+  business_id                        Int       @id
+  business_phone                     String    @db.VarChar(20)
+  business_about                     String    @db.Text
+  business_type_id                   Int?
+  business_delivery_time             Int
+  additional_delivery_time_in_minute Int       @default(0)
+  business_general_vat               Float     @default(0.1700) @db.Float
+  business_min_order_price           Float     @default(50.00) @db.Float
+  business_delivery_cost             Int       @default(0)
+  business_topping_method            Int
+  active_slices_full                 Boolean   @default(true)
+  active_slices_half                 Boolean   @default(true)
+  active_slices_quarter              Boolean   @default(true)
+  start_day_of_month                 Int       @default(1)
+  emv_url                            String?   @db.VarChar(255)
+  emv_terminal_id                    String?   @db.VarChar(24)
+  emv_terminal_number                Int?
+  language                           String?   @default(dbgenerated("(iw)")) @db.VarChar(5)
+  min_delivery_price                 Float?    @db.Float
+  invoice_api_key                    String?   @db.Text
+  business_gift_id                   Int?
+  save_tokens                        Boolean   @default(false)
+  auto_print                         Boolean   @default(false)
+  is_client_phone_mandatory          Boolean   @default(true)
+  kitchen_type                       Int       @default(1)
+  mishloha_kitchen                   Int
+  default_dm_theme                   String?   @default(dbgenerated("(green)")) @db.VarChar(50)
+  only_pos                           Boolean   @default(false)
+  instagram_link                     String    @db.VarChar(255)
+  facebook_link                      String    @db.VarChar(255)
+  tik_tok_link                       String    @db.VarChar(255)
+  google_review_link                 String?   @db.VarChar(255)
+  pickup                             Boolean   @default(true)
+  delivery                           Boolean   @default(true)
+  filial_name                        String?   @db.VarChar(250)
+  business_last_coupon_sms_sent      DateTime? @db.Timestamp(0)
+  print_label                        Boolean?
+  delivery_companies                 String?   @db.Text
+}
+
+model bringit_business_tables {
+  table_id        Int      @id @default(autoincrement())
+  business_id     Int
+  type_id         Int
+  table_row       Int
+  table_column    Int
+  table_y         Int
+  table_x         Int
+  table_number    Int
+  table_add_date  DateTime @default(now()) @db.Timestamp(0)
+  table_status    Boolean  @default(true)
+  table_is_closed Boolean  @default(false)
+}
+
+model bringit_business_triggers {
+  business_trigger_id              Int @id @default(autoincrement())
+  trigger_owner_id                 Int
+  business_trigger_status          Int
+  allowed_time_order_status_is_sec Int @default(0)
+}
+
+model bringit_business_authentication {
+  business_id                     Int
+  worker_id                       Int      @default(0)
+  business_authentication_api_key          String   @unique() @db.VarChar(40)
+  business_session_id             String?  @db.Text
+  login_valid_until               DateTime @default(now()) @db.Timestamp(0)
+  login_time                      DateTime @default(now()) @db.Timestamp(0)
+  is_worker_logged_in             Boolean  @default(false)
+}
+
+model bringit_business_worker {
+  worker_id       Int     @id @default(autoincrement())
+  business_id     Int?
+  worker_name     String? @db.VarChar(64)
+  worker_phone    String? @db.VarChar(32)
+  worker_password String? @db.VarChar(99)
+  worker_status   Boolean @default(true)
+  worker_role     String? @db.VarChar(64)
+  worker_added_by Int?
+  basic_time      Int     @default(8)
+}
+
+model bringit_worker_permissions {
+  worker_id         Int @unique
+  pos               Boolean  @default(false)
+  kitchen           Boolean  @default(false)
+  management        Boolean  @default(false)
+  openCloseBusiness Boolean  @default(false)
+  modify_date       DateTime @default(now()) @db.Timestamp(0)
+  modified_by       Int
+}

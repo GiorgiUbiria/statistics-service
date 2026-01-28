@@ -1,0 +1,37 @@
+{
+    "statistics_and_trends": {
+        "total_revenue": "Общий доход",
+        "total_orders": "Всего заказов",
+        "average_order_amount": "Средний чек",
+        "average_orders_per_day": "Среднее количество заказов в день"
+    },
+    "reports": {
+        "total_amount": "Общая сумма",
+        "number_of_transactions": "Количество транзакций",
+        "average_amount_per_transaction": "Средняя сумма за транзакцию",
+        "total_number_of_orders": "Общее количество заказов",
+        "total_amount_of_orders": "Общая сумма заказов",
+        "average_amount_per_order": "Средняя сумма за заказ",
+        "total_paid": "Всего оплачено",
+        "total_not_paid": "Всего не оплачено"
+    },
+    "order_sources": {
+        "website": "Веб-сайт",
+        "mobile": "Мобильные приложения",
+        "pos": "POS",
+        "digital_menu": "Цифровое меню",
+        "mishloha": "Мишлоха",
+        "wolt": "Wolt"
+    },
+    "payment_types": {
+        "cash": "Наличные",
+        "credit": "Кредитная карта",
+        "mishloha": "Мишлоха",
+        "wolt": "Wolt"
+    },
+    "order_types": {
+        "table": "Заказы столов",
+        "pickup": "Заказы на вынос",
+        "delivery": "Заказы на доставку"
+    }
+}

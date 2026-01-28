@@ -1,0 +1,25 @@
+{
+    "HELLO": "Здравствуйте",
+    "PRODUCT": {
+        "NEW": "Новый продукт: {name}"
+    },
+    "ENGLISH": "Английский",
+    "ARRAY": [
+        "ОДИН",
+        "ДВА",
+        "ТРИ"
+    ],
+    "cat": "Кот",
+    "cat_name": "Кот: {name}",
+    "set-up-password": {
+        "heading": "Здравствуйте, {username}",
+        "title": "Забыли пароль",
+        "followLink": "Пожалуйста, перейдите по ссылке, чтобы установить пароль"
+    },
+    "day_interval": {
+        "one": "Каждый день",
+        "other": "Каждые {count} дней",
+        "zero": "Никогда"
+    },
+    "nested": "Мы идём за покупками: $t(test.day_interval, {{\"count\": {count} }})"
+}

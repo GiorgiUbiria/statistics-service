@@ -1,0 +1,41 @@
+model bringit_client {
+  client_id                  Int       @id @default(autoincrement())
+  business_id                Int
+  f_name                     String?   @db.VarChar(64)
+  l_name                     String?   @db.VarChar(64)
+  email                      String?   @db.VarChar(128)
+  phone                      String?   @unique(map: "phone") @db.VarChar(28)
+  fb_user                    String?   @db.VarChar(64)
+  password                   String?   @db.VarChar(64)
+  client_register_validation String?   @db.VarChar(20)
+  register_validation_date   DateTime? @db.Timestamp(0)
+  client_confirmed           Boolean   @default(false)
+  status                     Boolean   @default(true)
+  register_date              DateTime  @default(now()) @db.Timestamp(0)
+  last_login                 DateTime  @default(now()) @db.Timestamp(0)
+  in_advertising_list        Boolean   @default(false)
+}
+
+model bringit_address {
+  address_id       Int      @id @default(autoincrement())
+  client_id        Int?
+  city_id          Int?
+  city_name        String   @db.VarChar(66)
+  street           String?  @db.Text
+  house_num        String?  @db.VarChar(20)
+  floor            Int?
+  apt_num          Int?
+  entrance         String?  @db.VarChar(20)
+  is_default       Boolean  @default(true)
+  address_status   Boolean  @default(true)
+  address_add_date DateTime @default(now()) @db.Timestamp(0)
+}
+
+/// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
+model bringit_client_card_tokens {
+  business_id Int
+  phone       String @db.VarChar(255)
+  token       String @db.VarChar(255)
+
+  @@ignore
+}
